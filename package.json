@@ -1,0 +1,141 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "snapray",
+  "title": "SnapRay",
+  "description": "Region capture with window & UI element auto-snap, in-place annotation & mosaic redaction, and MP4 recording",
+  "icon": "extension-icon.png",
+  "author": "snapray",
+  "categories": [
+    "Productivity",
+    "Media"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "capture",
+      "title": "Capture Region",
+      "subtitle": "SnapRay",
+      "description": "Select a screen region with auto-snap borders to copy, save, annotate/mosaic, or record MP4",
+      "mode": "no-view"
+    },
+    {
+      "name": "history",
+      "title": "Capture History",
+      "subtitle": "SnapRay",
+      "description": "Browse, copy, re-annotate, or reveal recent screenshots and recordings",
+      "mode": "view"
+    },
+    {
+      "name": "setup",
+      "title": "Permissions & Setup",
+      "subtitle": "SnapRay",
+      "description": "Check macOS Screen Recording & Accessibility permissions and manage SnapRayHelper",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "saveDirectory",
+      "type": "textfield",
+      "required": false,
+      "default": "~/Pictures/SnapRay",
+      "title": "Save Directory",
+      "description": "Folder where screenshots and MP4 recordings are saved"
+    },
+    {
+      "name": "imageFormat",
+      "type": "dropdown",
+      "required": false,
+      "default": "png",
+      "title": "Image Format",
+      "description": "Default file format when saving screenshots",
+      "data": [
+        {
+          "title": "PNG (Lossless)",
+          "value": "png"
+        },
+        {
+          "title": "JPEG (Smaller)",
+          "value": "jpeg"
+        }
+      ]
+    },
+    {
+      "name": "recordingFps",
+      "type": "dropdown",
+      "required": false,
+      "default": "30",
+      "title": "Recording Frame Rate",
+      "description": "Target frame rate for MP4 screen recordings",
+      "data": [
+        {
+          "title": "30 FPS",
+          "value": "30"
+        },
+        {
+          "title": "60 FPS",
+          "value": "60"
+        }
+      ]
+    },
+    {
+      "name": "enableElementSnap",
+      "type": "checkbox",
+      "required": false,
+      "default": true,
+      "title": "UI Element Auto-Snap",
+      "label": "Snap to UI elements inside windows (requires Accessibility)",
+      "description": "When enabled and Accessibility permission is granted, hovering and manual dragging snap to UI controls inside windows"
+    },
+    {
+      "name": "autoRoundedCorners",
+      "type": "checkbox",
+      "required": false,
+      "default": true,
+      "title": "Auto Rounded Corners",
+      "label": "Automatically apply macOS continuous rounded corners to window & screen captures",
+      "description": "Clips window and full-screen captures with native macOS continuous squircle rounded corners and transparent PNG background"
+    },
+    {
+      "name": "revealInFinderAfterSave",
+      "type": "checkbox",
+      "required": false,
+      "default": false,
+      "title": "Reveal After Save",
+      "label": "Reveal file in Finder after saving",
+      "description": "Automatically open Finder selecting the saved screenshot or recording"
+    },
+    {
+      "name": "copyPathAfterRecord",
+      "type": "checkbox",
+      "required": false,
+      "default": true,
+      "title": "Copy Path After Record",
+      "label": "Copy file path to clipboard after recording",
+      "description": "Automatically copy the saved MP4 path to clipboard when recording stops"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.14.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.8.0"
+  },
+  "scripts": {
+    "build:helper": "bash scripts/build-helper.sh",
+    "build": "npm run build:helper && ray build -e dist",
+    "dev": "npm run build:helper && ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray fix-lint",
+    "test:native": "cd native && swift test"
+  }
+}

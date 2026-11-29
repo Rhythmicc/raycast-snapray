@@ -1,0 +1,6 @@
+node_modules/
+dist/
+native/.build/
+native/.swiftpm/
+.DS_Store
+*.log
