@@ -1,5 +1,6 @@
 node_modules/
 dist/
+release-artifacts/
 native/.build/
 native/.swiftpm/
 .DS_Store

@@ -37,16 +37,51 @@
 
 ## Requirements / 环境要求
 
-- **macOS 14.0+** (Sonoma / Sequoia / Tahoe / macOS 27+)
-- **Raycast**
-- **Xcode Command Line Tools** (`swift` 5.9+)
-- **Node.js 20+** & `npm`
+- **Pre-built GitHub Releases (Recommended / 推荐)**: **macOS 14.0+** & **Raycast** only (no Xcode, Swift, or Node.js required / 无需安装 Xcode、Swift 或 Node.js).
+- **Building from Source / 仅源码构建需要**: Xcode Command Line Tools (`swift` 5.9+) & Node.js 20+.
 
 ---
 
 ## Installation / 安装与使用
 
-### 1. Clone & Build / 克隆并构建
+### 1. 发给你的 AI Agent 一键安装（推荐 · 复制即用）
+
+直接把下面这段提示词复制发给你的 Coding Agent（如 Antigravity、Claude Code、Codex、Cursor），静待完成即可：
+
+```text
+请帮我安装 GitHub 仓库 https://github.com/Rhythmicc/raycast-snapray 的 Raycast 截屏插件 SnapRay：
+1. 优先通过该仓库的 scripts/install-release.sh 下载并安装最新 GitHub Release 预编译包（Universal SnapRayHelper.app + 已编译的 Raycast 扩展），校验 SHA-256 哈希；若网络受限或 Release 下载失败，再回退到克隆仓库本地构建。
+2. 确认 ~/Library/Application Support/SnapRay/SnapRayHelper.app 已正确签名且注册了 snapray:// URL Scheme，同时确认 Raycast 扩展已安装到 ~/.config/raycast/extensions/snapray。
+3. 安装完成后，汇报结果并一步步指导我在 Raycast 绑定全局快捷键以及开启 macOS 屏幕录制和辅助功能权限。
+```
+
+<details>
+<summary>English Agent Prompt (Click to expand)</summary>
+
+```text
+Please install the SnapRay Raycast extension from https://github.com/Rhythmicc/raycast-snapray on my Mac:
+1. Run scripts/install-release.sh from that repository to download and install the latest prebuilt GitHub Release (Universal SnapRayHelper.app + compiled Raycast extension) with SHA-256 verification; fall back to cloning and building from source only if the release download fails.
+2. Verify ~/Library/Application Support/SnapRay/SnapRayHelper.app is properly signed and registered for snapray://, and confirm the Raycast extension is installed in ~/.config/raycast/extensions/snapray.
+3. Report the installation status and guide me step by step to bind a Raycast hotkey and grant macOS Screen Recording & Accessibility permissions.
+```
+
+</details>
+
+### 2. 免构建一键安装（GitHub Releases · 无需 Xcode / Node.js）
+
+直接从最新 [GitHub Releases](https://github.com/Rhythmicc/raycast-snapray/releases/latest) 安装通用二进制（支持 Apple Silicon & Intel Mac）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Rhythmicc/raycast-snapray/main/scripts/install-release.sh | bash
+```
+
+也可以在 [Releases 页面](https://github.com/Rhythmicc/raycast-snapray/releases/latest)手动下载预编译压缩包：
+- `SnapRayHelper-<version>-macos-universal.zip` → 解压 `SnapRayHelper.app` 到 `~/Library/Application Support/SnapRay/`
+- `SnapRay-<version>-raycast-extension.zip` → 解压 `snapray/` 到 `~/.config/raycast/extensions/`
+
+> 如果安装后 Raycast 根搜索未立即显示 SnapRay，退出并重新打开 Raycast 即可自动加载。
+
+### 3. 从源码构建（开发者选项）
 
 ```bash
 git clone https://github.com/Rhythmicc/raycast-snapray.git
@@ -55,19 +90,17 @@ npm install
 npm run dev
 ```
 
-Or build once and import manually in Raycast (**Import Extension** → select the cloned `raycast-snapray` directory):
+或执行 `npm run build` 后在 Raycast 中运行 **Import Extension** 选择仓库目录。
 
-```bash
-npm run build
-```
+---
 
-> `npm run build` / `npm run dev` compiles the native Swift helper and installs it to `~/Library/Application Support/SnapRay/SnapRayHelper.app`, registering the `snapray://` URL scheme.
+## Post-Install Setup / 安装后配置
 
-### 2. Bind a Global Hotkey / 绑定全局快捷键
+### 1. Bind a Global Hotkey / 绑定全局快捷键
 
 Open **Raycast Settings → Extensions → SnapRay → Capture Region** and record your preferred global shortcut (e.g., `⌥⌘A` or `⇧⌘A`).
 
-### 3. Grant macOS Permissions / 授予系统权限
+### 2. Grant macOS Permissions / 授予系统权限
 
 Open **SnapRay → Permissions & Setup** in Raycast:
 - **Screen Recording (Required / 必选)**: Needed for frozen screenshots, window border snapping, and MP4 recording.
